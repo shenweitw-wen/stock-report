@@ -1,4 +1,85 @@
 {
-  "date": "2026-12-01",
-  "stocks": []
+  "date": "2026-12-02",
+  "stocks": [
+    {
+      "id": "2355",
+      "name": "敬鵬",
+      "entry": 71.6,
+      "stop": 62.93,
+      "target": 88.95,
+      "trade_type": "短線"
+    },
+    {
+      "id": "2413",
+      "name": "環科",
+      "entry": 59.6,
+      "stop": 52.14,
+      "target": 74.51,
+      "trade_type": "短線"
+    },
+    {
+      "id": "3305",
+      "name": "昇貿",
+      "entry": 107.5,
+      "stop": 93.31,
+      "target": 135.87,
+      "trade_type": "短線"
+    },
+    {
+      "id": "3701",
+      "name": "大眾控",
+      "entry": 62.2,
+      "stop": 52.23,
+      "target": 82.14,
+      "trade_type": "短線"
+    },
+    {
+      "id": "8213",
+      "name": "志超",
+      "entry": 41.1,
+      "stop": 36.1,
+      "target": 51.1,
+      "trade_type": "短線"
+    },
+    {
+      "id": "2367",
+      "name": "燿華",
+      "entry": 41.25,
+      "stop": 36.09,
+      "target": 51.58,
+      "trade_type": "短線"
+    },
+    {
+      "id": "2484",
+      "name": "希華",
+      "entry": 59.7,
+      "stop": 52.52,
+      "target": 74.07,
+      "trade_type": "短線"
+    },
+    {
+      "id": "2485",
+      "name": "兆赫",
+      "entry": 34.85,
+      "stop": 30.9,
+      "target": 42.75,
+      "trade_type": "短線"
+    },
+    {
+      "id": "3704",
+      "name": "合勤控",
+      "entry": 35.75,
+      "stop": 31.82,
+      "target": 43.61,
+      "trade_type": "短線"
+    },
+    {
+      "id": "6108",
+      "name": "競國",
+      "entry": 37.2,
+      "stop": 31.64,
+      "target": 48.31,
+      "trade_type": "短線"
+    }
+  ]
 }
