@@ -1,84 +1,84 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "stocks": [
     {
-      "id": "2355",
-      "name": "敬鵬",
-      "entry": 71.6,
-      "stop": 62.93,
-      "target": 88.95,
+      "id": "2027",
+      "name": "大成鋼",
+      "entry": 46.25,
+      "stop": 42.41,
+      "target": 53.93,
       "trade_type": "短線"
     },
     {
-      "id": "2413",
-      "name": "環科",
-      "entry": 59.6,
-      "stop": 52.14,
-      "target": 74.51,
+      "id": "3042",
+      "name": "晶技",
+      "entry": 133.5,
+      "stop": 117.0,
+      "target": 166.5,
       "trade_type": "短線"
     },
     {
-      "id": "3305",
-      "name": "昇貿",
-      "entry": 107.5,
-      "stop": 93.31,
-      "target": 135.87,
+      "id": "1711",
+      "name": "永光",
+      "entry": 32.1,
+      "stop": 28.3,
+      "target": 39.7,
       "trade_type": "短線"
     },
     {
-      "id": "3701",
-      "name": "大眾控",
-      "entry": 62.2,
-      "stop": 52.23,
-      "target": 82.14,
+      "id": "2344",
+      "name": "華邦電",
+      "entry": 114.0,
+      "stop": 98.39,
+      "target": 145.22,
       "trade_type": "短線"
     },
     {
-      "id": "8213",
-      "name": "志超",
-      "entry": 41.1,
-      "stop": 36.1,
-      "target": 51.1,
+      "id": "2406",
+      "name": "國碩",
+      "entry": 27.2,
+      "stop": 24.19,
+      "target": 33.21,
       "trade_type": "短線"
     },
     {
-      "id": "2367",
-      "name": "燿華",
-      "entry": 41.25,
-      "stop": 36.09,
-      "target": 51.58,
-      "trade_type": "短線"
-    },
-    {
-      "id": "2484",
-      "name": "希華",
-      "entry": 59.7,
-      "stop": 52.52,
-      "target": 74.07,
+      "id": "2471",
+      "name": "資通",
+      "entry": 74.8,
+      "stop": 65.08,
+      "target": 94.24,
       "trade_type": "短線"
     },
     {
       "id": "2485",
       "name": "兆赫",
-      "entry": 34.85,
-      "stop": 30.9,
-      "target": 42.75,
+      "entry": 36.25,
+      "stop": 32.26,
+      "target": 44.22,
       "trade_type": "短線"
     },
     {
-      "id": "3704",
-      "name": "合勤控",
-      "entry": 35.75,
-      "stop": 31.82,
-      "target": 43.61,
+      "id": "3029",
+      "name": "零壹",
+      "entry": 131.0,
+      "stop": 116.96,
+      "target": 159.07,
       "trade_type": "短線"
     },
     {
       "id": "6108",
       "name": "競國",
-      "entry": 37.2,
-      "stop": 31.64,
-      "target": 48.31,
+      "entry": 35.35,
+      "stop": 29.82,
+      "target": 46.42,
+      "trade_type": "短線"
+    },
+    {
+      "id": "6834",
+      "name": "天二科技",
+      "entry": 95.1,
+      "stop": 82.46,
+      "target": 120.39,
       "trade_type": "短線"
     }
   ]
