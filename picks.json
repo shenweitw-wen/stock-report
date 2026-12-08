@@ -1,84 +1,84 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "stocks": [
+    {
+      "id": "3715",
+      "name": "定穎投控",
+      "entry": 145.5,
+      "stop": 123.75,
+      "target": 189.0,
+      "trade_type": "短線"
+    },
     {
       "id": "2312",
       "name": "金寶",
-      "entry": 28.5,
-      "stop": 25.74,
-      "target": 34.03,
+      "entry": 25.65,
+      "stop": 22.74,
+      "target": 31.47,
       "trade_type": "短線"
     },
     {
-      "id": "2355",
-      "name": "敬鵬",
-      "entry": 73.6,
-      "stop": 64.53,
-      "target": 91.74,
+      "id": "2328",
+      "name": "廣宇",
+      "entry": 41.75,
+      "stop": 37.04,
+      "target": 51.17,
       "trade_type": "短線"
     },
     {
-      "id": "2367",
-      "name": "燿華",
-      "entry": 42.7,
-      "stop": 37.62,
-      "target": 52.87,
+      "id": "2468",
+      "name": "華經",
+      "entry": 72.5,
+      "stop": 60.68,
+      "target": 96.14,
       "trade_type": "短線"
     },
     {
-      "id": "2453",
-      "name": "凌群",
-      "entry": 65.5,
-      "stop": 58.46,
-      "target": 79.58,
-      "trade_type": "短線"
-    },
-    {
-      "id": "2498",
-      "name": "宏達電",
-      "entry": 34.8,
-      "stop": 31.92,
-      "target": 40.55,
+      "id": "2471",
+      "name": "資通",
+      "entry": 81.6,
+      "stop": 69.6,
+      "target": 105.6,
       "trade_type": "短線"
     },
     {
       "id": "3704",
       "name": "合勤控",
-      "entry": 39.0,
-      "stop": 34.89,
-      "target": 47.23,
+      "entry": 40.4,
+      "stop": 36.21,
+      "target": 48.79,
       "trade_type": "短線"
     },
     {
-      "id": "6108",
-      "name": "競國",
-      "entry": 37.5,
-      "stop": 32.05,
-      "target": 48.4,
+      "id": "3714",
+      "name": "富采",
+      "entry": 77.9,
+      "stop": 65.13,
+      "target": 103.44,
       "trade_type": "短線"
     },
     {
-      "id": "6282",
-      "name": "康舒",
-      "entry": 35.9,
-      "stop": 32.25,
-      "target": 43.2,
+      "id": "4919",
+      "name": "新唐",
+      "entry": 107.5,
+      "stop": 94.56,
+      "target": 133.39,
       "trade_type": "短線"
     },
     {
-      "id": "6689",
-      "name": "伊雲谷",
-      "entry": 69.4,
-      "stop": 59.72,
-      "target": 88.75,
+      "id": "6614",
+      "name": "資拓宏宇",
+      "entry": 54.2,
+      "stop": 45.52,
+      "target": 71.56,
       "trade_type": "短線"
     },
     {
-      "id": "6834",
-      "name": "天二科技",
-      "entry": 105.0,
-      "stop": 92.32,
-      "target": 130.35,
+      "id": "6919",
+      "name": "康霈*",
+      "entry": 69.0,
+      "stop": 59.75,
+      "target": 87.49,
       "trade_type": "短線"
     }
   ]
