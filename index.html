@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>選股數據報表</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,219 +40,54 @@ tbody td { padding: 9px 12px; border-bottom: 1px solid #1e293b; white-space: now
 .rt-price { font-size: 1.1rem; font-weight: 700; color: #e2e8f0; min-width: 50px; }
 .rt-change { font-size: 11px; font-weight: 600; min-width: 52px; }
 .rt-status { font-size: 11px; color: #94a3b8; flex: 1; text-align: right; }
-#rt-update-time { font-size: 11px; color: #475569; font-weight: normal; float: right; margin-top: 2px; }
+#rt-update-time { font-size: 11px; color: #64748b; margin-left: auto; }
+#hold-summary { font-size: 12px; font-weight: normal; margin-left: 12px; text-transform: none; }
+.hint { color: #64748b; font-size: 12px; margin: -4px 0 12px; line-height: 1.6; }
+.day-badge { background: #334155; color: #cbd5e1; border-radius: 4px; padding: 2px 6px; font-size: 11px; white-space: nowrap; }
+.pick-card.skipped { opacity: 0.5; }
+.mkt-bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 24px 20px; padding: 14px 18px; background: #1e293b; border: 1px solid #334155; border-radius: 10px; }
+.mkt-label { color: #94a3b8; font-size: 12px; margin-right: 8px; }
+#mkt-idx { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#mkt-chg { font-size: 13px; font-weight: 600; margin-left: 8px; }
+.mkt-state { font-weight: 700; font-size: 14px; }
+.mkt-reason { color: #94a3b8; font-size: 12px; }
+.stats-title { padding: 0 24px 8px; color: #94a3b8; font-size: 12px; }
+@media (max-width: 600px) {
+    h1 { padding: 16px 14px 6px; }
+    .subtitle, .stats, .stats-title { padding-left: 14px; padding-right: 14px; }
+    .section { padding-left: 14px; padding-right: 14px; }
+    .mkt-bar { margin: 0 14px 16px; }
+    .pick-card { max-width: none; }
+}
 </style>
 </head>
 <body>
-<h1>📊 選股判斷數據庫</h1>
-<p class="subtitle">生成時間：2026-12-24 ｜ 資料來源：logs/judgments.db</p>
+<h1>📊 台股選股即時看板</h1>
+<p class="subtitle">生成時間：2026-12-25 ｜ 資料來源：logs/judgments.db</p>
+
+<div class="mkt-bar">
+    <div><span class="mkt-label">加權指數</span><span id="mkt-idx">-</span><span id="mkt-chg"></span></div>
+    <div class="mkt-state" style="color:#f87171">🔴 暫停選股</div>
+    <div class="mkt-reason">加權 37271｜MA20 38986｜MA60 42811｜乖離 -4.4% → 跌破月線，暫停</div>
+    <span id="rt-update-time">即時報價載入中…</span>
+</div>
 
 
 <div class="section today-section">
-    <h2>📅 今日選股（2026-12-24）— 共 10 檔<span id="rt-update-time">即時報價載入中…</span></h2>
-    <div class="pick-grid">
-            <div class="pick-card" data-stock-id="2374" data-entry="59.5" data-stop="52.55" data-target="73.41">
-                <div class="pick-header">
-                    <span class="pick-id">2374</span>
-                    <span class="pick-name">佳能</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-2374">-</span>
-                    <span class="rt-change" id="rtc-2374"></span>
-                    <span class="rt-status" id="rts-2374">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#fb923c">●○○○○</span> 1/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">59.5</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">59.5</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-11.7%)</span></div><div class="price-val danger">52.55</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+23.4%)</span></div><div class="price-val success">73.41</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="2328" data-entry="43.4" data-stop="39.0" data-target="52.2">
-                <div class="pick-header">
-                    <span class="pick-id">2328</span>
-                    <span class="pick-name">廣宇</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-2328">-</span>
-                    <span class="rt-change" id="rtc-2328"></span>
-                    <span class="rt-status" id="rts-2328">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">43.4</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">43.4</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-10.1%)</span></div><div class="price-val danger">39.0</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+20.3%)</span></div><div class="price-val success">52.2</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="2485" data-entry="38.0" data-stop="33.16" data-target="47.68">
-                <div class="pick-header">
-                    <span class="pick-id">2485</span>
-                    <span class="pick-name">兆赫</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-2485">-</span>
-                    <span class="rt-change" id="rtc-2485"></span>
-                    <span class="rt-status" id="rts-2485">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">38.0</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">38.0</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-12.7%)</span></div><div class="price-val danger">33.16</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+25.5%)</span></div><div class="price-val success">47.68</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="2634" data-entry="56.9" data-stop="52.61" data-target="65.48">
-                <div class="pick-header">
-                    <span class="pick-id">2634</span>
-                    <span class="pick-name">漢翔</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-2634">-</span>
-                    <span class="rt-change" id="rtc-2634"></span>
-                    <span class="rt-status" id="rts-2634">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">56.9</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">56.9</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-7.5%)</span></div><div class="price-val danger">52.61</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+15.1%)</span></div><div class="price-val success">65.48</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="3051" data-entry="28.0" data-stop="24.67" data-target="34.66">
-                <div class="pick-header">
-                    <span class="pick-id">3051</span>
-                    <span class="pick-name">力特</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-3051">-</span>
-                    <span class="rt-change" id="rtc-3051"></span>
-                    <span class="rt-status" id="rts-3051">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">28.0</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">28.0</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-11.9%)</span></div><div class="price-val danger">24.67</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+23.8%)</span></div><div class="price-val success">34.66</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="3704" data-entry="55.9" data-stop="50.3" data-target="67.1">
-                <div class="pick-header">
-                    <span class="pick-id">3704</span>
-                    <span class="pick-name">合勤控</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-3704">-</span>
-                    <span class="rt-change" id="rtc-3704"></span>
-                    <span class="rt-status" id="rts-3704">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">55.9</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">55.9</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-10.0%)</span></div><div class="price-val danger">50.3</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+20.0%)</span></div><div class="price-val success">67.1</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="4540" data-entry="66.0" data-stop="58.01" data-target="81.98">
-                <div class="pick-header">
-                    <span class="pick-id">4540</span>
-                    <span class="pick-name">全球傳動</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-4540">-</span>
-                    <span class="rt-change" id="rtc-4540"></span>
-                    <span class="rt-status" id="rts-4540">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">66.0</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">66.0</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-12.1%)</span></div><div class="price-val danger">58.01</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+24.2%)</span></div><div class="price-val success">81.98</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="4906" data-entry="36.55" data-stop="32.55" data-target="44.54">
-                <div class="pick-header">
-                    <span class="pick-id">4906</span>
-                    <span class="pick-name">正文</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-4906">-</span>
-                    <span class="rt-change" id="rtc-4906"></span>
-                    <span class="rt-status" id="rts-4906">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">36.55</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">36.55</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-10.9%)</span></div><div class="price-val danger">32.55</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+21.9%)</span></div><div class="price-val success">44.54</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="6112" data-entry="48.05" data-stop="42.03" data-target="60.09">
-                <div class="pick-header">
-                    <span class="pick-id">6112</span>
-                    <span class="pick-name">邁達特</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-6112">-</span>
-                    <span class="rt-change" id="rtc-6112"></span>
-                    <span class="rt-status" id="rts-6112">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">48.05</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">48.05</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-12.5%)</span></div><div class="price-val danger">42.03</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+25.1%)</span></div><div class="price-val success">60.09</div></div>
-                </div>
-            </div>
-            <div class="pick-card" data-stock-id="8033" data-entry="136.5" data-stop="119.95" data-target="169.61">
-                <div class="pick-header">
-                    <span class="pick-id">8033</span>
-                    <span class="pick-name">雷虎</span>
-                    <span style="background:#1a3a2a;color:#86efac;padding:2px 8px;border-radius:4px">📈 短線</span>
-                </div>
-                <div class="rt-row">
-                    <span class="rt-label">即時</span>
-                    <span class="rt-price" id="rt-8033">-</span>
-                    <span class="rt-change" id="rtc-8033"></span>
-                    <span class="rt-status" id="rts-8033">載入中…</span>
-                </div>
-                <div class="pick-chip"><span style="color:#888">○○○○○</span> 0/5 &nbsp; <span style="background:#166534;color:#bbf7d0;padding:2px 8px;border-radius:4px">📈 利多</span></div>
-                <div class="pick-prices">
-                    <div class="price-item"><div class="price-label">收盤</div><div class="price-val">136.5</div></div>
-                    <div class="price-item"><div class="price-label">進場</div><div class="price-val highlight">136.5</div></div>
-                    <div class="price-item"><div class="price-label">停損 <span style="color:#f87171;font-size:11px">(-12.1%)</span></div><div class="price-val danger">119.95</div></div>
-                    <div class="price-item"><div class="price-label">停利 <span style="color:#4ade80;font-size:11px">(+24.3%)</span></div><div class="price-val success">169.61</div></div>
-                </div>
-            </div></div>
+    <h2>📅 今日選股（2026-12-25）</h2>
+    <p style="color:#94a3b8;padding:8px 0 16px">大盤條件不符，今日暫停選股（加權 37271｜MA20 38986｜MA60 42811｜乖離 -4.4% → 跌破月線，暫停）</p>
 </div>
 
+
+<p class="stats-title">新策略實績（2026-12-25 上線起）</p>
+<div class="stats">
+    <div class="stat-card"><div class="label">選股數</div><div class="value">0</div></div>
+    <div class="stat-card"><div class="label">已滿 5 日</div><div class="value">0</div></div>
+    <div class="stat-card"><div class="label">5 日勝率</div><div class="value">累積中</div></div>
+    <div class="stat-card"><div class="label">平均 5 日回報</div><div class="value">累積中</div></div>
+</div>
+
+<p class="stats-title">全期統計（含舊策略）</p>
 <div class="stats">
     <div class="stat-card"><div class="label">總篩選記錄</div><div class="value">703</div></div>
     <div class="stat-card"><div class="label">已有回報數據</div><div class="value">703</div></div>
@@ -14370,129 +14206,164 @@ tbody td { padding: 9px 12px; border-bottom: 1px solid #1e293b; white-space: now
 </div>
 <script>
 (function () {
-    var cards = document.querySelectorAll('.pick-card[data-stock-id]');
-    if (!cards.length) return;
-    var stockIds = Array.from(cards).map(function(c) { return c.dataset.stockId; });
-    var _lpKey = 'lp_' + new Date().toISOString().slice(0, 10);
+    var cards = Array.from(document.querySelectorAll('.pick-card[data-stock-id]'));
+    var seen = {};
+    var stockIds = [];
+    cards.forEach(function(c) {
+        if (!seen[c.dataset.stockId]) { seen[c.dataset.stockId] = 1; stockIds.push(c.dataset.stockId); }
+    });
+    var UP = '#f87171', DOWN = '#4ade80', FLAT = '#e2e8f0';
+    var _lpKey = 'lp2_' + new Date().toISOString().slice(0, 10);
     var lastPrices = JSON.parse(sessionStorage.getItem(_lpKey) || '{}');
 
     function isTradingHour() {
-        var now = new Date();
-        var taiwanNow = new Date(now.getTime() + 8 * 3600000);
+        var taiwanNow = new Date(Date.now() + 8 * 3600000);
         var day = taiwanNow.getUTCDay();
         if (day === 0 || day === 6) return false;
         var mins = taiwanNow.getUTCHours() * 60 + taiwanNow.getUTCMinutes();
-        return mins >= 540 && mins <= 815; // 09:00–13:35 TWN
+        return mins >= 540 && mins <= 815;
+    }
+
+    function fmtPct(v) { return (v >= 0 ? '+' : '') + v.toFixed(2) + '%'; }
+    function colorOf(v) { return v > 0 ? UP : v < 0 ? DOWN : FLAT; }
+
+    async function fetchChunk(parts) {
+        var url = 'https://twse-proxy.shenweitw.workers.dev/?ex_ch=' + encodeURIComponent(parts.join('|'));
+        var ctrl = new AbortController();
+        var timer = setTimeout(function() { ctrl.abort(); }, 10000);
+        try {
+            var resp = await fetch(url, { signal: ctrl.signal });
+            var data = await resp.json();
+            return data.msgArray || [];
+        } finally {
+            clearTimeout(timer);
+        }
     }
 
     async function fetchPrices() {
-        var parts = stockIds.flatMap(function(id) {
-            return ['tse_' + id + '.tw', 'otc_' + id + '.tw'];
-        });
-        var exCh = parts.join('|');
-        var url = 'https://twse-proxy.shenweitw.workers.dev/?ex_ch=' + encodeURIComponent(exCh);
+        var chunks = [['tse_t00.tw']];
+        for (var i = 0; i < stockIds.length; i += 30) {
+            chunks.push(stockIds.slice(i, i + 30).flatMap(function(id) {
+                return ['tse_' + id + '.tw', 'otc_' + id + '.tw'];
+            }));
+        }
         try {
-            var ctrl = new AbortController();
-            var timer = setTimeout(function() { ctrl.abort(); }, 10000);
-            var resp = await fetch(url, { signal: ctrl.signal });
-            clearTimeout(timer);
-            var data = await resp.json();
+            var lists = await Promise.all(chunks.map(fetchChunk));
             var prices = {};
-            (data.msgArray || []).forEach(function(item) {
-                if (!item.c) return;
-                var price = parseFloat(item.z);
-                var prev = parseFloat(item.y);
-                if (isNaN(price) && item.b && item.b !== '-') {
-                    price = parseFloat(item.b.split('_')[0]);
-                }
-                if (!isNaN(price)) {
-                    lastPrices[item.c] = { price: price, changePct: (!isNaN(prev) && prev) ? (price - prev) / prev * 100 : 0 };
-                    sessionStorage.setItem(_lpKey, JSON.stringify(lastPrices));
-                }
-                if (lastPrices[item.c]) {
-                    prices[item.c] = lastPrices[item.c];
-                } else if (!isNaN(prev)) {
-                    prices[item.c] = { price: prev, changePct: 0, closed: true };
-                }
+            lists.forEach(function(list) {
+                list.forEach(function(item) {
+                    if (!item.c) return;
+                    var price = parseFloat(item.z);
+                    var prev = parseFloat(item.y);
+                    var open = parseFloat(item.o);
+                    if (isNaN(price) && item.b && item.b !== '-') price = parseFloat(item.b.split('_')[0]);
+                    if (!isNaN(price) && price > 0) {
+                        lastPrices[item.c] = { price: price, prev: prev, open: isNaN(open) ? null : open,
+                            changePct: (!isNaN(prev) && prev) ? (price - prev) / prev * 100 : 0 };
+                    } else if (lastPrices[item.c] && !isNaN(open)) {
+                        lastPrices[item.c].open = open;
+                    }
+                    if (lastPrices[item.c]) prices[item.c] = lastPrices[item.c];
+                });
             });
+            sessionStorage.setItem(_lpKey, JSON.stringify(lastPrices));
             return { ok: true, prices: prices };
-        } catch(e) {
+        } catch (e) {
             return { ok: false, error: e.name === 'AbortError' ? '請求逾時' : e.message };
+        }
+    }
+
+    function updateIndex(prices) {
+        var idx = prices['t00'];
+        if (!idx) return;
+        var el = document.getElementById('mkt-idx');
+        var chg = document.getElementById('mkt-chg');
+        el.textContent = idx.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        el.style.color = colorOf(idx.changePct);
+        if (idx.prev) {
+            var diff = idx.price - idx.prev;
+            chg.textContent = (diff >= 0 ? '▲ ' : '▼ ') + Math.abs(diff).toFixed(2) + '（' + fmtPct(idx.changePct) + '）';
+            chg.style.color = colorOf(idx.changePct);
         }
     }
 
     function updateCards(result) {
         var timeEl = document.getElementById('rt-update-time');
-        if (!result) return;
         if (!result.ok) {
-            if (timeEl) timeEl.textContent = '⚠ 報價取得失敗：' + result.error;
-            cards.forEach(function(card) {
-                var sid = card.dataset.stockId;
-                var priceEl = document.getElementById('rt-' + sid);
-                var statusEl = document.getElementById('rts-' + sid);
-                if (priceEl) priceEl.textContent = '-';
-                if (statusEl) statusEl.textContent = '取得失敗';
-            });
+            timeEl.textContent = '⚠ 報價取得失敗：' + result.error + '（稍後自動重試）';
             return;
         }
         var prices = result.prices;
-        var taiwanTime = new Date(new Date().getTime() + 8 * 3600000).toISOString().slice(11, 19);
-        if (timeEl) timeEl.textContent = '即時報價更新：' + taiwanTime + ' (TWN)';
+        var taiwanTime = new Date(Date.now() + 8 * 3600000).toISOString().slice(11, 19);
+        timeEl.textContent = (isTradingHour() ? '盤中每 5 秒更新｜' : '非盤中，顯示最後成交｜') + taiwanTime;
+        updateIndex(prices);
 
+        var holdSum = 0, holdN = 0;
         cards.forEach(function(card) {
             var sid = card.dataset.stockId;
+            var mode = card.dataset.mode;
             var entry = parseFloat(card.dataset.entry) || 0;
             var stop = parseFloat(card.dataset.stop) || 0;
             var target = parseFloat(card.dataset.target) || 0;
-            var priceEl = document.getElementById('rt-' + sid);
-            var changeEl = document.getElementById('rtc-' + sid);
-            var statusEl = document.getElementById('rts-' + sid);
-            if (!priceEl) return;
-
-            if (!prices[sid]) {
+            var priceEl = card.querySelector('.rt-price');
+            var changeEl = card.querySelector('.rt-change');
+            var statusEl = card.querySelector('.rt-status');
+            var q = prices[sid];
+            if (!q) {
                 priceEl.textContent = '-';
-                if (statusEl) statusEl.textContent = '收盤中';
+                statusEl.textContent = '尚無報價';
                 return;
             }
+            priceEl.textContent = q.price.toFixed(2);
+            priceEl.style.color = colorOf(q.changePct);
+            changeEl.textContent = fmtPct(q.changePct);
+            changeEl.style.color = colorOf(q.changePct);
 
-            var price = prices[sid].price;
-            var changePct = prices[sid].changePct || 0;
-            var entryDiff = entry ? (price - entry) / entry * 100 : 0;
-
-            priceEl.textContent = price.toFixed(2);
-            priceEl.style.color = changePct > 0 ? '#f87171' : changePct < 0 ? '#4ade80' : '#e2e8f0';
-
-            if (changeEl) {
-                changeEl.textContent = (changePct >= 0 ? '+' : '') + changePct.toFixed(2) + '%';
-                changeEl.style.color = changePct > 0 ? '#f87171' : '#4ade80';
-            }
-
-            if (statusEl) {
-                var status = '', color = '#94a3b8';
-                if (target && price >= target) {
-                    status = '🎯 已達停利'; color = '#4ade80';
-                    card.style.borderColor = '#4ade80';
-                } else if (stop && price <= stop) {
-                    status = '⚠️ 跌破停損'; color = '#f87171';
-                    card.style.borderColor = '#f87171';
-                } else if (entry && Math.abs(entryDiff) <= 0.5) {
-                    status = '⚡ 接近進場'; color = '#fbbf24';
-                    card.style.borderColor = '#fbbf24';
-                } else if (entry && entryDiff > 0.5) {
-                    status = '▲ ' + entryDiff.toFixed(1) + '%（超進場）'; color = '#fb923c';
-                } else if (entry) {
-                    status = '▼ ' + Math.abs(entryDiff).toFixed(1) + '%（未到）'; color = '#94a3b8';
+            var status = '', color = '#94a3b8', border = '';
+            var base = entry;
+            if (mode === 'today') {
+                var skip = parseFloat(card.dataset.skip) || 0;
+                if (!q.open) {
+                    statusEl.textContent = '等待開盤';
+                    statusEl.style.color = color;
+                    return;
                 }
-                statusEl.textContent = status;
-                statusEl.style.color = color;
+                if (skip && q.open > skip) {
+                    card.classList.add('skipped');
+                    statusEl.textContent = '⛔ 開盤 ' + q.open.toFixed(2) + ' 跳空，不追';
+                    statusEl.style.color = '#fb923c';
+                    return;
+                }
+                base = q.open;
             }
+            var pnl = base ? (q.price - base) / base * 100 : 0;
+            if (target && q.price >= target) {
+                status = '🎯 達停利 ' + fmtPct(pnl); color = UP; border = UP;
+            } else if (stop && q.price <= stop) {
+                status = '⚠️ 破停損 ' + fmtPct(pnl); color = DOWN; border = DOWN;
+            } else {
+                status = (mode === 'today' ? '開盤 ' + base.toFixed(2) + ' 進場｜' : '') + '損益 ' + fmtPct(pnl);
+                color = colorOf(pnl);
+            }
+            if (mode === 'hold') { holdSum += pnl; holdN += 1; }
+            statusEl.textContent = status;
+            statusEl.style.color = color;
+            card.style.borderColor = border || '#334155';
         });
+
+        var sumEl = document.getElementById('hold-summary');
+        if (sumEl && holdN) {
+            var avg = holdSum / holdN;
+            sumEl.textContent = '平均損益 ' + fmtPct(avg);
+            sumEl.style.color = colorOf(avg);
+        }
     }
 
     async function refresh() {
         var result = await fetchPrices();
         updateCards(result);
         if (isTradingHour()) setTimeout(refresh, 5000);
+        else setTimeout(refresh, 60000);
     }
 
     refresh();
