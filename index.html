@@ -52,9 +52,10 @@ tbody td { padding: 9px 12px; border-bottom: 1px solid #1e293b; white-space: now
 .mkt-state { font-weight: 700; font-size: 14px; }
 .mkt-reason { color: #94a3b8; font-size: 12px; }
 .stats-title { padding: 0 24px 8px; color: #94a3b8; font-size: 12px; }
+.stats-note { padding: 0 24px 12px; color: #64748b; font-size: 11px; }
 @media (max-width: 600px) {
     h1 { padding: 16px 14px 6px; }
-    .subtitle, .stats, .stats-title { padding-left: 14px; padding-right: 14px; }
+    .subtitle, .stats, .stats-title, .stats-note { padding-left: 14px; padding-right: 14px; }
     .section { padding-left: 14px; padding-right: 14px; }
     .mkt-bar { margin: 0 14px 16px; }
     .pick-card { max-width: none; }
@@ -68,24 +69,25 @@ tbody td { padding: 9px 12px; border-bottom: 1px solid #1e293b; white-space: now
 <div class="mkt-bar">
     <div><span class="mkt-label">加權指數</span><span id="mkt-idx">-</span><span id="mkt-chg"></span></div>
     <div class="mkt-state" style="color:#f87171">🔴 暫停選股</div>
-    <div class="mkt-reason">加權 37271｜MA20 38986｜MA60 42811｜乖離 -4.4% → 跌破月線，暫停</div>
+    <div class="mkt-reason">加權 38040｜MA20 38931｜MA60 42645｜乖離 -2.3% → 跌破月線，暫停</div>
     <span id="rt-update-time">即時報價載入中…</span>
 </div>
 
 
 <div class="section today-section">
     <h2>📅 今日選股（2026-12-25）</h2>
-    <p style="color:#94a3b8;padding:8px 0 16px">大盤條件不符，今日暫停選股（加權 37271｜MA20 38986｜MA60 42811｜乖離 -4.4% → 跌破月線，暫停）</p>
+    <p style="color:#94a3b8;padding:8px 0 16px">大盤條件不符，今日暫停選股（加權 38040｜MA20 38931｜MA60 42645｜乖離 -2.3% → 跌破月線，暫停）</p>
 </div>
 
 
 <p class="stats-title">新策略實績（2026-12-25 上線起）</p>
 <div class="stats">
     <div class="stat-card"><div class="label">選股數</div><div class="value">0</div></div>
-    <div class="stat-card"><div class="label">已滿 5 日</div><div class="value">0</div></div>
-    <div class="stat-card"><div class="label">5 日勝率</div><div class="value">累積中</div></div>
-    <div class="stat-card"><div class="label">平均 5 日回報</div><div class="value">累積中</div></div>
+    <div class="stat-card"><div class="label">已出場</div><div class="value">0</div></div>
+    <div class="stat-card"><div class="label">實際勝率</div><div class="value">累積中</div></div>
+    <div class="stat-card"><div class="label">平均每筆損益</div><div class="value">累積中</div></div>
 </div>
+<p class="stats-note">依實際規則計算：選股日開盤進場、停損／停利／最長 10 日出場，已扣手續費與交易稅；開盤跳空不追 0 筆不計入。</p>
 
 <p class="stats-title">全期統計（含舊策略）</p>
 <div class="stats">
